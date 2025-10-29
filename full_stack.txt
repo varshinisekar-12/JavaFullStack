@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finance Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: rgb(193, 120, 193);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .col-header {
+      padding: 14px 18px 12px;
+      color: #fff;
+      font-size: 1.1rem;
+      background: none;
+      border-bottom: 1px solid #fff3;
+      width: 1000px;
+    }
+    #board {
+      border: 1px solid #ccc;
+      padding: 10px;
+      flex: 1;
+      min-width: 1000px;
+      max-height: 450px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+    input, select {
+      margin-bottom: 8px;
+      border: none;
+      outline: none;
+      background: #fff7;
+      border-radius: 3px;
+      padding: 8px;
+      font-size: 1em;
+      width: 100%;
+    }
+    button {
+      background: #d6e15e;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      padding: 8px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: rgb(63, 131, 220);
+    }
+    .task-item {
+      background: #fff4;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      padding: 8px 12px;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 1000px;
+    }
+  </style>
+</head>
+<body>
+  <header class="col-header">
+    <h3>Finance Tracker</h3>
+  </header>
+  
+  <section id="input-section" class="col-header" style="width: 1000px;">
+    <div>
+      <h3>Expense Name</h3>
+      <input type="text" id="name" placeholder="e.g., Groceries, Movie Tickets" />
+    </div>
+    <div>
+      <h3>Amount {$}</h3>
+      <input type="number" id="amount" placeholder="0.00" step="0.01" />
+    </div>
+    <div>
+      <h3>Category</h3>
+      <select id="category">
+        <option value="">-- select category --</option>
+        <option value="Food and Groceries">Food and Groceries</option>
+        <option value="Ticketing">Ticketing</option>
+        <option value="Electronics">Electronics</option>
+      </select>
+    </div>
+    <div>
+      <h3>Date</h3>
+      <input type="date" id="date" />
+    </div>
+    <div>
+      <button id="addBtn">Add</button>
+    </div>
+  </section>
+  
+  <section id="task-section" class="col-header" style="width: 1000px;">
+    <div>Stored</div>
+    <div id="backlogTasks"></div>
+  </section>
+
+  <script>
+    const nameEl = document.getElementById('name');
+    const amountEl = document.getElementById('amount');
+    const categoryEl = document.getElementById('category');
+    const dateEl = document.getElementById('date');
+    const addBtn = document.getElementById('addBtn');
+    const backlog = document.getElementById('backlogTasks');
+
+    addBtn.onclick = () => {
+      if (!nameEl.value.trim() || !amountEl.value || !categoryEl.value) {
+        alert('Please fill in Name, Amount, and Category.');
+        return;
+      }
+      const d = dateEl.value ? new Date(dateEl.value).toLocaleDateString() : 'No date';
+      const div = document.createElement('div');
+      div.className = 'task-item';
+      div.textContent = `${nameEl.value} - $${parseFloat(amountEl.value).toFixed(2)} - ${categoryEl.value} - ${d}`;
+      backlog.prepend(div);
+
+      nameEl.value = '';
+      amountEl.value = '';
+      categoryEl.value = '';
+      dateEl.value = '';
+      nameEl.focus();
+    };
+  </script>
+</body>
+</html>
